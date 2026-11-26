@@ -1,0 +1,1 @@
+import bcrypt from 'bcryptjs';import {pool} from './db.js';const hash=await bcrypt.hash('Admin@123',10);await pool.query('INSERT INTO users(name,email,password_hash,role) VALUES(?,?,?,?) ON DUPLICATE KEY UPDATE password_hash=VALUES(password_hash)', ['System Administrator','admin@sams.edu',hash,'admin']);console.log('Admin created: admin@sams.edu / Admin@123');process.exit();
